@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: research-program-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/research_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Kolkata   # ✅ FIXED — PostgreSQL valid timezone
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# JWT Configuration
+jwt:
+  secret: yourSecretKeyForJWTTokenGenerationMustBeLongEnoughForHS512Algorithm
+  expiration: 86400000 # 24 hours
+
+# File Storage
+file:
+  upload-dir: ./uploads
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.research: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+  file:
+    name: logs/microservice1.log
+
+# RabbitMQ Queue Names
+rabbitmq:
+  queue:
+    delete-audit: delete-audit-queue
+  exchange:
+    audit: audit-exchange
+  routing-key:
+    delete: delete.audit
